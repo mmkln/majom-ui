@@ -1,0 +1,42 @@
+:root {
+  --majom-actions-action-paper: #eee9ff;
+  --majom-actions-action-paper-light: #f7f4ff;
+  --majom-actions-action-ink: #41356c;
+  --majom-actions-action-border: #b9a8ec;
+  --majom-actions-thought-paper: #fff4bf;
+  --majom-actions-thought-ink: #5c4815;
+  --majom-actions-achievement-paper: #e4f2dc;
+  --majom-actions-achievement-ink: #2d512b;
+  --majom-actions-task-paper: #f8ded7;
+  --majom-actions-task-ink: #6b3429;
+  --majom-actions-requirement-paper: #eef0f4;
+  --majom-actions-requirement-ink: #384150;
+  --majom-actions-gap-paper: rgb(255 255 255 / 54%);
+  --majom-actions-gap-ink: #6d6879;
+  --majom-actions-vector: #4d61a8;
+  --majom-actions-goal: #b26043;
+
+  --majom-actions-card-radius: var(--majom-radius-lg);
+  --majom-actions-card-shadow: var(--majom-shadow-control);
+  --majom-actions-card-padding: var(--majom-space-5);
+  --majom-actions-editorial-font: var(--majom-font-editorial);
+}
+
+:root[data-theme='dark'] {
+  --majom-actions-action-paper: #342d4c;
+  --majom-actions-action-paper-light: #3e355b;
+  --majom-actions-action-ink: #e8e0ff;
+  --majom-actions-action-border: #685b91;
+  --majom-actions-thought-paper: #4a3e21;
+  --majom-actions-thought-ink: #ffeaaa;
+  --majom-actions-achievement-paper: #273d2b;
+  --majom-actions-achievement-ink: #cbe7c5;
+  --majom-actions-task-paper: #49302c;
+  --majom-actions-task-ink: #ffd2c9;
+  --majom-actions-requirement-paper: #30343c;
+  --majom-actions-requirement-ink: #e4e6eb;
+  --majom-actions-gap-paper: rgb(255 255 255 / 3%);
+  --majom-actions-gap-ink: #bbb5c9;
+  --majom-actions-vector: #91a1e4;
+  --majom-actions-goal: #e89a7e;
+}

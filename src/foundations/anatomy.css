@@ -1,0 +1,94 @@
+.majom-anatomy-control {
+  box-sizing: border-box;
+  min-height: var(--majom-control-height, var(--majom-control-height-md));
+  border: var(--majom-control-border-width, var(--majom-border-hairline)) solid
+    var(--majom-control-border, transparent);
+  border-radius: var(--majom-control-radius, var(--majom-radius-sm));
+  color: var(--majom-control-ink, var(--majom-ink-primary));
+  background: var(--majom-control-background, transparent);
+  box-shadow: var(--majom-control-shadow, none);
+  font-family: var(--majom-font-sans);
+  font-size: var(--majom-control-font-size, var(--majom-font-size-md));
+  font-weight: var(--majom-control-font-weight, var(--majom-font-weight-bold));
+  line-height: 1;
+  transition:
+    background-color var(--majom-duration-base) var(--majom-ease-standard),
+    border-color var(--majom-duration-base) var(--majom-ease-standard),
+    color var(--majom-duration-base) var(--majom-ease-standard),
+    box-shadow var(--majom-duration-base) var(--majom-ease-standard),
+    opacity var(--majom-duration-base) var(--majom-ease-standard),
+    transform var(--majom-duration-base) var(--majom-ease-standard);
+}
+
+.majom-anatomy-control:focus-visible {
+  outline: 3px solid var(--majom-color-focus);
+  outline-offset: 2px;
+}
+
+.majom-anatomy-control:disabled {
+  cursor: default;
+  opacity: 0.48;
+  transform: none;
+}
+
+.majom-anatomy-icon-control {
+  display: inline-grid;
+  width: var(--majom-control-height, var(--majom-control-height-md));
+  height: var(--majom-control-height, var(--majom-control-height-md));
+  min-height: 0;
+  padding: 0;
+  place-items: center;
+}
+
+.majom-anatomy-surface {
+  box-sizing: border-box;
+  border: var(--majom-surface-border-width, var(--majom-border-hairline)) solid
+    var(--majom-surface-border, var(--majom-stroke-subtle));
+  border-radius: var(--majom-surface-radius, var(--majom-radius-md));
+  color: var(--majom-surface-ink, var(--majom-ink-primary));
+  background: var(--majom-surface-background, var(--majom-layer-primary));
+  box-shadow: var(--majom-surface-shadow, var(--majom-shadow-control));
+  font-family: var(--majom-font-sans);
+}
+
+.majom-anatomy-label {
+  color: var(--majom-label-ink, var(--majom-ink-secondary));
+  font-family: var(--majom-font-sans);
+  font-size: var(--majom-label-size, var(--majom-font-size-sm));
+  font-weight: var(--majom-label-weight, var(--majom-font-weight-bold));
+  line-height: var(--majom-label-line-height, var(--majom-line-height-title));
+}
+
+.majom-anatomy-eyebrow {
+  color: var(--majom-eyebrow-ink, currentColor);
+  font-family: var(--majom-font-sans);
+  font-size: var(--majom-eyebrow-size, var(--majom-font-size-xs));
+  font-weight: var(--majom-font-weight-heavy);
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.majom-anatomy-title {
+  margin: 0;
+  color: var(--majom-title-ink, inherit);
+  font-family: var(--majom-title-font, var(--majom-font-sans));
+  font-size: var(--majom-title-size, var(--majom-font-size-lg));
+  font-weight: var(--majom-title-weight, var(--majom-font-weight-bold));
+  line-height: var(--majom-title-line-height, var(--majom-line-height-title));
+  letter-spacing: var(--majom-title-tracking, -0.015em);
+}
+
+.majom-anatomy-copy {
+  color: var(--majom-copy-ink, var(--majom-ink-secondary));
+  font-family: var(--majom-font-sans);
+  font-size: var(--majom-copy-size, var(--majom-font-size-md));
+  font-weight: var(--majom-copy-weight, 400);
+  line-height: var(--majom-copy-line-height, var(--majom-line-height-body));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .majom-anatomy-control {
+    transition: none;
+  }
+}

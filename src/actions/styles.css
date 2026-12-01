@@ -1,47 +1,3 @@
-:root {
-  --majom-actions-action-paper: #eee9ff;
-  --majom-actions-action-paper-light: #f7f4ff;
-  --majom-actions-action-ink: #41356c;
-  --majom-actions-action-border: #b9a8ec;
-  --majom-actions-thought-paper: #fff4bf;
-  --majom-actions-thought-ink: #5c4815;
-  --majom-actions-achievement-paper: #e4f2dc;
-  --majom-actions-achievement-ink: #2d512b;
-  --majom-actions-task-paper: #f8ded7;
-  --majom-actions-task-ink: #6b3429;
-  --majom-actions-requirement-paper: #eef0f4;
-  --majom-actions-requirement-ink: #384150;
-  --majom-actions-gap-paper: rgb(255 255 255 / 54%);
-  --majom-actions-gap-ink: #6d6879;
-  --majom-actions-vector: #4d61a8;
-  --majom-actions-goal: #b26043;
-}
-
-:root[data-theme='dark'] {
-  --majom-actions-action-paper: #342d4c;
-  --majom-actions-action-paper-light: #3e355b;
-  --majom-actions-action-ink: #e8e0ff;
-  --majom-actions-action-border: #685b91;
-  --majom-actions-thought-paper: #4a3e21;
-  --majom-actions-thought-ink: #ffeaaa;
-  --majom-actions-achievement-paper: #273d2b;
-  --majom-actions-achievement-ink: #cbe7c5;
-  --majom-actions-task-paper: #49302c;
-  --majom-actions-task-ink: #ffd2c9;
-  --majom-actions-requirement-paper: #30343c;
-  --majom-actions-requirement-ink: #e4e6eb;
-  --majom-actions-gap-paper: rgb(255 255 255 / 3%);
-  --majom-actions-gap-ink: #bbb5c9;
-  --majom-actions-vector: #91a1e4;
-  --majom-actions-goal: #e89a7e;
-}
-
-.majom-actions-icon {
-  display: block;
-  flex: 0 0 auto;
-  pointer-events: none;
-}
-
 .majom-actions-card {
   display: flex;
   width: 100%;
@@ -49,20 +5,20 @@
   max-width: 360px;
   min-height: 96px;
   align-items: flex-start;
-  gap: 12px;
-  padding: 18px;
+  gap: var(--majom-space-3);
+  padding: var(--majom-actions-card-padding);
   overflow: hidden;
-  border: 1px solid var(--majom-color-border);
-  border-radius: 17px;
+  border: var(--majom-border-hairline) solid var(--majom-color-border);
+  border-radius: var(--majom-actions-card-radius);
   color: var(--majom-color-text-primary);
   background: var(--majom-color-surface);
   box-shadow:
-    var(--majom-shadow-control),
+    var(--majom-actions-card-shadow),
     inset 0 1px rgb(255 255 255 / 12%);
   transition:
-    border-color 160ms ease,
-    box-shadow 160ms ease,
-    transform 160ms ease;
+    border-color var(--majom-duration-base) var(--majom-ease-standard),
+    box-shadow var(--majom-duration-base) var(--majom-ease-standard),
+    transform var(--majom-duration-base) var(--majom-ease-standard);
 }
 
 .majom-actions-card:hover {
@@ -82,15 +38,15 @@
   display: grid;
   min-height: 110px;
   align-content: start;
-  gap: 13px;
-  padding: 20px 22px;
+  gap: var(--majom-space-3);
+  padding: var(--majom-space-5) var(--majom-space-6);
 }
 
 .majom-actions-card--action {
   grid-template-columns: minmax(0, 1fr) 40px;
   align-content: center;
   align-items: center;
-  border: 1.5px solid var(--majom-actions-action-border);
+  border: var(--majom-border-emphasis) solid var(--majom-actions-action-border);
   color: var(--majom-actions-action-ink);
   background:
     radial-gradient(ellipse at 12% 0%, rgb(255 255 255 / 46%), transparent 55%),
@@ -108,7 +64,7 @@
     var(--majom-actions-thought-ink) 18%,
     transparent
   );
-  border-radius: 12px;
+  border-radius: var(--majom-radius-md);
   color: var(--majom-actions-thought-ink);
   background: var(--majom-actions-thought-paper);
   box-shadow: 0 12px 25px rgb(83 64 12 / 9%);
@@ -143,7 +99,7 @@
 }
 
 .majom-actions-card--task {
-  border: 1.5px solid
+  border: var(--majom-border-emphasis) solid
     color-mix(in srgb, var(--majom-actions-task-ink) 26%, transparent);
   color: var(--majom-actions-task-ink);
   background:
@@ -155,8 +111,8 @@
   display: grid;
   min-height: 128px;
   grid-template-columns: 30px minmax(0, 1fr);
-  gap: 16px;
-  padding: 22px 24px;
+  gap: var(--majom-space-4);
+  padding: var(--majom-space-6);
   border-color: color-mix(
     in srgb,
     var(--majom-actions-requirement-ink) 18%,
@@ -172,9 +128,9 @@
   display: grid;
   min-height: 158px;
   align-content: start;
-  gap: 18px;
-  padding: 22px 26px;
-  border: 2px dashed
+  gap: var(--majom-space-5);
+  padding: var(--majom-space-6);
+  border: var(--majom-border-strong) dashed
     color-mix(in srgb, var(--majom-actions-gap-ink) 42%, transparent);
   color: var(--majom-actions-gap-ink);
   background: var(--majom-actions-gap-paper);
@@ -185,7 +141,7 @@
 .majom-actions-card--goal {
   min-height: 110px;
   align-items: center;
-  padding: 20px;
+  padding: var(--majom-space-5);
 }
 
 .majom-actions-card__icon,
@@ -199,7 +155,7 @@
 .majom-actions-card__icon {
   width: 42px;
   height: 42px;
-  border-radius: 13px;
+  border-radius: var(--majom-radius-md);
 }
 
 .majom-actions-card--vector .majom-actions-card__icon {
@@ -230,25 +186,24 @@
 }
 
 .majom-actions-card__regular-title {
-  font-size: 19px;
-  font-weight: 720;
-  line-height: 1.25;
+  font-size: var(--majom-font-size-xl);
+  font-weight: var(--majom-font-weight-bold);
+  line-height: var(--majom-line-height-title);
   letter-spacing: -0.02em;
 }
 
 .majom-actions-card__action-title {
-  font-size: 20px;
-  font-weight: 720;
+  font-size: var(--majom-font-size-xl);
+  font-weight: var(--majom-font-weight-bold);
   line-height: 1.2;
   letter-spacing: -0.015em;
 }
 
 .majom-actions-card__thought-quote {
-  font-family:
-    'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
-  font-size: 23px;
+  font-family: var(--majom-actions-editorial-font);
+  font-size: var(--majom-font-size-2xl);
   font-style: italic;
-  font-weight: 600;
+  font-weight: var(--majom-font-weight-semibold);
   line-height: 1.18;
   letter-spacing: -0.035em;
 }
@@ -271,8 +226,8 @@
 .majom-actions-card__gap-label {
   overflow: hidden;
   color: inherit;
-  font-size: 12px;
-  font-weight: 800;
+  font-size: var(--majom-font-size-sm);
+  font-weight: var(--majom-font-weight-heavy);
   line-height: 1;
   letter-spacing: 0.08em;
   opacity: 0.72;
@@ -282,10 +237,9 @@
 }
 
 .majom-actions-card__editorial-title {
-  font-family:
-    'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
-  font-size: 26px;
-  font-weight: 600;
+  font-family: var(--majom-actions-editorial-font);
+  font-size: var(--majom-font-size-2xl);
+  font-weight: var(--majom-font-weight-semibold);
   line-height: 1.08;
   letter-spacing: -0.025em;
 }
@@ -306,8 +260,8 @@
 
 .majom-actions-card__requirement-title,
 .majom-actions-card__gap-title {
-  font-size: 23px;
-  font-weight: 680;
+  font-size: var(--majom-font-size-2xl);
+  font-weight: var(--majom-font-weight-semibold);
   line-height: 1.2;
   letter-spacing: -0.025em;
 }
@@ -316,29 +270,29 @@
   width: 28px;
   height: 28px;
   border: 1.5px dashed currentColor;
-  border-radius: 6px;
+  border-radius: var(--majom-radius-xs);
 }
 
 .majom-actions-card__gap-title {
-  font-weight: 520;
+  font-weight: var(--majom-font-weight-medium);
 }
 
 .majom-actions-card__open,
 .majom-actions-decomposition-card__open {
   display: grid;
-  width: 40px;
-  height: 40px;
-  flex: 0 0 40px;
+  width: var(--majom-control-height-md);
+  height: var(--majom-control-height-md);
+  flex: 0 0 var(--majom-control-height-md);
   padding: 0;
   place-items: center;
   border: 0;
-  border-radius: 50%;
+  border-radius: var(--majom-radius-round);
   color: inherit;
   cursor: pointer;
   background: color-mix(in srgb, currentColor 9%, transparent);
   transition:
-    background-color 140ms ease,
-    transform 140ms ease;
+    background-color var(--majom-duration-base) var(--majom-ease-standard),
+    transform var(--majom-duration-base) var(--majom-ease-standard);
 }
 
 .majom-actions-card__open:hover,
@@ -370,7 +324,7 @@
 
 .majom-actions-card-skeleton__line {
   height: 12px;
-  border-radius: 999px;
+  border-radius: var(--majom-radius-round);
   background: color-mix(in srgb, currentColor 13%, transparent);
 }
 
@@ -385,10 +339,10 @@
   min-height: 86px;
   grid-template-columns: minmax(0, 1fr) 40px;
   align-items: center;
-  gap: 14px;
-  padding: 17px 18px;
-  border: 1px solid var(--majom-actions-action-border);
-  border-radius: 16px;
+  gap: var(--majom-space-4);
+  padding: var(--majom-space-4) var(--majom-space-5);
+  border: var(--majom-border-hairline) solid var(--majom-actions-action-border);
+  border-radius: var(--majom-radius-md);
   color: var(--majom-actions-action-ink);
   background: linear-gradient(
     135deg,
@@ -399,7 +353,7 @@
 }
 
 .majom-actions-decomposition-card--root {
-  border-width: 2px;
+  border-width: var(--majom-border-strong);
   box-shadow:
     0 0 0 4px
       color-mix(in srgb, var(--majom-actions-action-border) 18%, transparent),
@@ -414,8 +368,8 @@
 .majom-actions-decomposition-card__title {
   display: block;
   overflow-wrap: anywhere;
-  font-size: 18px;
-  line-height: 1.25;
+  font-size: var(--majom-font-size-xl);
+  line-height: var(--majom-line-height-title);
   letter-spacing: -0.015em;
 }
 
@@ -427,8 +381,8 @@
   align-items: center;
   gap: 3px;
   padding: 5px 8px;
-  border: 1px solid var(--majom-color-border-strong);
-  border-radius: 999px;
+  border: var(--majom-border-hairline) solid var(--majom-color-border-strong);
+  border-radius: var(--majom-radius-round);
   color: var(--majom-color-accent);
   cursor: pointer;
   background: var(--majom-color-surface);
@@ -464,8 +418,8 @@
 
 .majom-actions-connection-action__count {
   min-width: 10px;
-  font-size: 11px;
-  font-weight: 800;
+  font-size: var(--majom-font-size-xs);
+  font-weight: var(--majom-font-weight-heavy);
   line-height: 1;
 }
 
@@ -476,10 +430,10 @@
   min-height: 52px;
   grid-template-columns: auto auto minmax(0, 1fr) auto auto;
   align-items: center;
-  gap: 10px;
-  padding: 8px 12px;
-  border: 1px solid var(--majom-color-border);
-  border-radius: 13px;
+  gap: var(--majom-space-3);
+  padding: var(--majom-space-2) var(--majom-space-3);
+  border: var(--majom-border-hairline) solid var(--majom-color-border);
+  border-radius: var(--majom-radius-md);
   color: var(--majom-color-text-primary);
   background: var(--majom-color-surface);
   box-shadow: var(--majom-shadow-control);
@@ -495,7 +449,7 @@
 
 .majom-actions-connection-status__title,
 .majom-actions-connection-status__copy {
-  font-size: 12px;
+  font-size: var(--majom-font-size-sm);
 }
 
 .majom-actions-connection-status__title {
@@ -521,16 +475,15 @@
 }
 
 .majom-actions-connection-status__retry {
-  min-height: 32px;
-  padding-inline: 8px;
-  font-weight: 750;
+  min-height: var(--majom-control-height-sm);
+  padding-inline: var(--majom-space-2);
+  font-weight: var(--majom-font-weight-bold);
   white-space: nowrap;
 }
 
 .majom-actions-connection-status__close {
   display: grid;
-  width: 32px;
-  height: 32px;
+  --majom-control-height: var(--majom-control-height-sm);
   place-items: center;
 }
 
@@ -562,10 +515,10 @@
   display: flex;
   min-width: 156px;
   align-items: center;
-  gap: 10px;
-  padding: 14px 16px;
-  border: 1px solid var(--majom-color-border);
-  border-radius: 16px;
+  gap: var(--majom-space-3);
+  padding: var(--majom-space-3) var(--majom-space-4);
+  border: var(--majom-border-hairline) solid var(--majom-color-border);
+  border-radius: var(--majom-radius-md);
   box-shadow: var(--majom-shadow-control);
 }
 
@@ -574,7 +527,7 @@
   width: 34px;
   height: 34px;
   flex: 0 0 34px;
-  border-radius: 11px;
+  border-radius: var(--majom-radius-sm);
   background: color-mix(in srgb, currentColor 10%, transparent);
   place-items: center;
 }
@@ -587,16 +540,16 @@
 
 .majom-actions-guest-preview__copy small {
   margin-bottom: 4px;
-  font-size: 9px;
-  font-weight: 750;
+  font-size: var(--majom-font-size-2xs);
+  font-weight: var(--majom-font-weight-bold);
   letter-spacing: 0.09em;
   opacity: 0.68;
   text-transform: uppercase;
 }
 
 .majom-actions-guest-preview__copy strong {
-  font-size: 13px;
-  line-height: 1.25;
+  font-size: var(--majom-font-size-md);
+  line-height: var(--majom-line-height-title);
 }
 
 .majom-actions-guest-preview__card--thought {
@@ -626,7 +579,7 @@
   display: grid;
   min-width: 0;
   grid-template-columns: repeat(4, minmax(150px, 1fr));
-  gap: 12px;
+  gap: var(--majom-space-3);
 }
 
 .majom-actions-upstream-column {
@@ -635,8 +588,8 @@
   min-height: 270px;
   grid-template-rows: 54px 1fr;
   overflow: hidden;
-  border: 1px solid var(--majom-color-border);
-  border-radius: 16px;
+  border: var(--majom-border-hairline) solid var(--majom-color-border);
+  border-radius: var(--majom-radius-lg);
   background: color-mix(
     in srgb,
     var(--majom-color-surface-muted) 70%,
@@ -647,9 +600,9 @@
 .majom-actions-upstream-column__header {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 0 15px;
-  border-bottom: 1px solid var(--majom-color-border);
+  gap: var(--majom-space-2);
+  padding: 0 var(--majom-space-4);
+  border-bottom: var(--majom-border-hairline) solid var(--majom-color-border);
   background: color-mix(
     in srgb,
     var(--majom-actions-action-paper-light) 14%,
@@ -659,22 +612,22 @@
 
 .majom-actions-upstream-column__header h3 {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--majom-font-size-lg);
   letter-spacing: -0.02em;
 }
 
 .majom-actions-upstream-column__count {
   color: var(--majom-color-text-tertiary);
-  font-size: 14px;
-  font-weight: 650;
+  font-size: var(--majom-font-size-md);
+  font-weight: var(--majom-font-weight-semibold);
 }
 
 .majom-actions-upstream-column__items {
   display: flex;
   min-height: 160px;
   flex-direction: column;
-  gap: 9px;
-  padding: 11px;
+  gap: var(--majom-space-2);
+  padding: var(--majom-space-3);
 }
 
 .majom-actions-upstream-column.is-drop-target {
@@ -691,15 +644,15 @@
   min-height: 64px;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 12px;
-  border: 1px solid
+  gap: var(--majom-space-2);
+  padding: var(--majom-space-3);
+  border: var(--majom-border-hairline) solid
     color-mix(
       in srgb,
       var(--majom-actions-action-border) 68%,
       var(--majom-color-border)
     );
-  border-radius: 12px;
+  border-radius: var(--majom-radius-md);
   cursor: grab;
   background: var(--majom-color-surface);
   box-shadow: inset 0 1px rgb(255 255 255 / 10%);
@@ -708,7 +661,7 @@
 
 .majom-actions-upstream-card strong {
   overflow-wrap: anywhere;
-  font-size: 12px;
+  font-size: var(--majom-font-size-sm);
   line-height: 1.35;
 }
 
@@ -725,7 +678,7 @@
   display: flex;
   flex: 0 0 auto;
   opacity: 0;
-  transition: opacity 120ms ease;
+  transition: opacity var(--majom-duration-fast) var(--majom-ease-standard);
 }
 
 .majom-actions-upstream-card:hover .majom-actions-upstream-card__controls,
@@ -741,7 +694,7 @@
   padding: 0;
   place-items: center;
   border: 0;
-  border-radius: 7px;
+  border-radius: var(--majom-radius-xs);
   color: var(--majom-color-text-secondary);
   cursor: pointer;
   background: var(--majom-color-surface-muted);
@@ -754,8 +707,8 @@
 
 .majom-actions-upstream-drop-indicator {
   min-height: 64px;
-  border: 1.5px dashed var(--majom-color-accent);
-  border-radius: 12px;
+  border: var(--majom-border-emphasis) dashed var(--majom-color-accent);
+  border-radius: var(--majom-radius-md);
   background: var(--majom-color-accent-soft);
 }
 
@@ -765,7 +718,7 @@
   display: grid;
   margin: 0;
   place-items: center;
-  border-radius: 16px;
+  border-radius: var(--majom-radius-lg);
   background: color-mix(
     in srgb,
     var(--majom-color-background) 86%,

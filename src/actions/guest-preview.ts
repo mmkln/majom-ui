@@ -1,4 +1,5 @@
-import { createActionsIcon, type ActionsIconName } from './icon.js';
+import { createIcon, type IconName } from '../components/icon.js';
+import { applyAnatomy } from '../internal/anatomy.js';
 
 export function createActionsGuestPreview(): HTMLDivElement {
   const preview = document.createElement('div');
@@ -21,10 +22,10 @@ export function createActionsGuestPreview(): HTMLDivElement {
     connections.append(path);
   }
 
-  const cards: Array<[string, ActionsIconName, string, string]> = [
+  const cards: Array<[string, IconName, string, string]> = [
     ['thought', 'thought', 'Thought', 'Capture the idea'],
     ['action', 'action', 'Action', 'Shape the next move'],
-    ['task', 'check', 'Task', 'Make it concrete'],
+    ['task', 'task', 'Task', 'Make it concrete'],
   ];
 
   preview.append(connections);
@@ -38,11 +39,14 @@ export function createActionsGuestPreview(): HTMLDivElement {
       'majom-actions-guest-preview__card',
       `majom-actions-guest-preview__card--${tone}`,
     );
+    applyAnatomy(card, 'surface');
     icon.className = 'majom-actions-guest-preview__icon';
     copy.className = 'majom-actions-guest-preview__copy';
     small.textContent = label;
+    applyAnatomy(small, 'eyebrow');
     strong.textContent = title;
-    icon.append(createActionsIcon(iconName, 18));
+    applyAnatomy(strong, 'title');
+    icon.append(createIcon(iconName, 18));
     copy.append(small, strong);
     card.append(icon, copy);
     preview.append(card);

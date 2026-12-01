@@ -1,3 +1,5 @@
+import { applyAnatomy } from '../internal/anatomy.js';
+
 let selectFieldId = 0;
 
 export interface SelectOption {
@@ -48,12 +50,15 @@ export function createSelectField(
 
   element.className = 'majom-field';
   labelElement.className = 'majom-field__label majom-field__label-text';
+  applyAnatomy(labelElement, 'label');
   labelElement.htmlFor = id;
   labelElement.textContent = label;
   select.className = 'majom-field__control majom-field__select';
+  applyAnatomy(select, 'control');
   select.id = id;
   select.disabled = disabled;
   helper.className = 'majom-field__message';
+  applyAnatomy(helper, 'copy');
   helper.id = helperId;
   helper.textContent = helperText ?? '';
   helper.hidden = !helperText;

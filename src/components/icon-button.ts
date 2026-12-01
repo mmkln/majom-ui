@@ -1,4 +1,5 @@
 import { createIcon, type IconName } from './icon.js';
+import { applyAnatomy } from '../internal/anatomy.js';
 
 export type IconButtonVariant = 'secondary' | 'ghost';
 export type IconButtonSize = 'small' | 'medium' | 'large';
@@ -34,6 +35,7 @@ export function createIconButton(
     `majom-icon-button--${variant}`,
     `majom-icon-button--${size}`,
   );
+  applyAnatomy(button, 'control', 'iconControl');
   button.append(createIcon(icon));
 
   if (onClick) button.addEventListener('click', onClick);

@@ -8,7 +8,7 @@ export default defineConfig({
   plugins: [
     dts({
       include: ['src'],
-      exclude: ['**/*.test.ts'],
+      exclude: ['**/*.test.ts', 'src/internal/**'],
     }),
   ],
   build: {

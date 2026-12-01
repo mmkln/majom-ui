@@ -22,6 +22,8 @@ describe('interactive components', () => {
     });
 
     expect(button.getAttribute('aria-label')).toBe('Add item');
+    expect(button.classList).toContain('majom-anatomy-control');
+    expect(button.classList).toContain('majom-anatomy-icon-control');
     expect(button.querySelector('svg')?.getAttribute('aria-hidden')).toBe(
       'true',
     );
@@ -45,6 +47,7 @@ describe('interactive components', () => {
 
     expect(onInput).toHaveBeenCalledWith('Majom', expect.any(Event));
     expect(field.input.getAttribute('aria-invalid')).toBe('true');
+    expect(field.input.classList).toContain('majom-anatomy-control');
     expect(field.element.textContent).toContain('Name is already used.');
 
     field.setError(null);

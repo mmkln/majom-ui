@@ -1,4 +1,5 @@
 import { createIconButton } from './icon-button.js';
+import { applyAnatomy } from '../internal/anatomy.js';
 
 let modalId = 0;
 
@@ -49,12 +50,15 @@ export function createModal(options: ModalOptions): ModalController {
   element.className = 'majom-modal';
   element.setAttribute('aria-labelledby', titleId);
   panel.className = 'majom-modal__panel';
+  applyAnatomy(panel, 'surface');
   header.className = 'majom-modal__header';
   headingGroup.className = 'majom-modal__heading-group';
   heading.className = 'majom-modal__title';
+  applyAnatomy(heading, 'title');
   heading.id = titleId;
   heading.textContent = title;
   body.className = 'majom-modal__body';
+  applyAnatomy(body, 'copy');
   footer.className = 'majom-modal__footer';
 
   headingGroup.append(heading);
@@ -63,6 +67,7 @@ export function createModal(options: ModalOptions): ModalController {
     const descriptionElement = document.createElement('p');
     descriptionElement.id = descriptionId;
     descriptionElement.className = 'majom-modal__description';
+    applyAnatomy(descriptionElement, 'copy');
     descriptionElement.textContent = description;
     element.setAttribute('aria-describedby', descriptionId);
     headingGroup.append(descriptionElement);

@@ -1,3 +1,5 @@
+import { applyAnatomy } from '../internal/anatomy.js';
+
 export type BadgeTone = 'neutral' | 'accent' | 'success' | 'warning' | 'danger';
 
 export interface BadgeOptions {
@@ -10,5 +12,6 @@ export function createBadge(options: BadgeOptions): HTMLSpanElement {
   const badge = document.createElement('span');
   badge.textContent = label;
   badge.classList.add('majom-badge', `majom-badge--${tone}`);
+  applyAnatomy(badge, 'label');
   return badge;
 }

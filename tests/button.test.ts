@@ -16,6 +16,7 @@ describe('createButton', () => {
     expect(button.getAttribute('aria-label')).toBe('Save changes');
     expect(button.classList.contains('majom-button--secondary')).toBe(true);
     expect(button.classList.contains('majom-button--large')).toBe(true);
+    expect(button.classList.contains('majom-anatomy-control')).toBe(true);
   });
 
   it('runs the provided click handler', () => {

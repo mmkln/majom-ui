@@ -1,4 +1,5 @@
-import { createActionsIcon } from './icon.js';
+import { createIcon } from '../components/icon.js';
+import { applyAnatomy } from '../internal/anatomy.js';
 
 export const ActionsConnectionState = Object.freeze({
   IDLE: 'idle',
@@ -50,6 +51,7 @@ export function createActionsConnectionButton(
   const onClick = options.onClick;
 
   element.className = 'majom-actions-connection-action';
+  applyAnatomy(element, 'control', 'iconControl');
   element.type = 'button';
   icons.className = 'majom-actions-connection-action__icons';
   countElement.className = 'majom-actions-connection-action__count';
@@ -64,7 +66,7 @@ export function createActionsConnectionButton(
     const holder = document.createElement('span');
     holder.className = 'majom-actions-connection-action__icon';
     holder.dataset.state = state;
-    holder.append(createActionsIcon(icon));
+    holder.append(createIcon(icon));
     icons.append(holder);
   }
 

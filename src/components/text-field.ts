@@ -1,3 +1,5 @@
+import { applyAnatomy } from '../internal/anatomy.js';
+
 let textFieldId = 0;
 
 export type TextFieldType = 'email' | 'password' | 'search' | 'text' | 'url';
@@ -52,8 +54,10 @@ export function createTextField(
   labelElement.className = 'majom-field__label';
   labelElement.htmlFor = id;
   labelText.className = 'majom-field__label-text';
+  applyAnatomy(labelText, 'label');
   labelText.textContent = label;
   input.className = 'majom-field__control';
+  applyAnatomy(input, 'control');
   input.id = id;
   input.type = type;
   input.value = value;
@@ -61,6 +65,7 @@ export function createTextField(
   input.disabled = disabled;
   input.setAttribute('aria-describedby', messageId);
   message.className = 'majom-field__message';
+  applyAnatomy(message, 'copy');
   message.id = messageId;
 
   if (name) input.name = name;

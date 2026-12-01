@@ -34,6 +34,7 @@ describe('Majom Actions product components', () => {
         title: '<img src=x onerror=alert(1)>',
       });
       expect(card.dataset.cardType).toBe(type);
+      expect(card.classList).toContain('majom-anatomy-surface');
       expect(card.textContent).toContain('<img src=x onerror=alert(1)>');
       expect(card.querySelector('img')).toBeNull();
       expect(card.getAttribute('aria-busy')).toBe('false');
@@ -99,6 +100,7 @@ describe('Majom Actions product components', () => {
     });
 
     expect(button.element.dataset.state).toBe('selected');
+    expect(button.element.classList).toContain('majom-anatomy-control');
     expect(button.element.getAttribute('aria-pressed')).toBe('true');
     expect(button.element.getAttribute('aria-label')).toBe('Selected');
     expect(

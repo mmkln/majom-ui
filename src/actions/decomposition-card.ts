@@ -1,4 +1,5 @@
-import { createActionsIcon } from './icon.js';
+import { createIcon } from '../components/icon.js';
+import { applyAnatomy } from '../internal/anatomy.js';
 
 export type ActionsDecompositionRole = 'root' | 'step';
 
@@ -29,16 +30,19 @@ export function createActionsDecompositionCard(
     'majom-actions-decomposition-card',
     `majom-actions-decomposition-card--${role}`,
   );
+  applyAnatomy(article, 'surface');
   article.toggleAttribute('data-loading', loading);
   article.setAttribute('aria-busy', String(loading));
   content.className = 'majom-actions-decomposition-card__content';
   heading.className = 'majom-actions-decomposition-card__title';
+  applyAnatomy(heading, 'title');
   heading.textContent = loading ? 'Loading action…' : title;
   openButton.className = 'majom-actions-decomposition-card__open';
+  applyAnatomy(openButton, 'control', 'iconControl');
   openButton.type = 'button';
   openButton.disabled = !canOpen || loading;
   openButton.setAttribute('aria-label', 'Open action');
-  openButton.append(createActionsIcon('chevron-right'));
+  openButton.append(createIcon('chevron-right'));
   if (onOpen) openButton.addEventListener('click', onOpen);
   content.append(heading);
   article.append(content, openButton);

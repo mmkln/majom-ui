@@ -1,3 +1,5 @@
+import { applyAnatomy } from '../internal/anatomy.js';
+
 export type ActionsUpstreamStage = 'inbox' | 'explore' | 'shape' | 'ready';
 
 export interface ActionsUpstreamItem {
@@ -90,6 +92,7 @@ export function createActionsUpstreamBoard(
     const title = document.createElement('strong');
     const controls = document.createElement('span');
     card.className = 'majom-actions-upstream-card';
+    applyAnatomy(card, 'surface');
     card.dataset.actionId = item.id;
     card.draggable = !disabled;
     card.setAttribute('role', 'listitem');
@@ -102,6 +105,7 @@ export function createActionsUpstreamBoard(
     ] as const) {
       const button = document.createElement('button');
       button.type = 'button';
+      applyAnatomy(button, 'control', 'iconControl');
       button.textContent = direction < 0 ? '←' : '→';
       button.disabled =
         disabled ||
@@ -181,9 +185,11 @@ export function createActionsUpstreamBoard(
       const count = document.createElement('span');
       const list = document.createElement('div');
       column.className = 'majom-actions-upstream-column';
+      applyAnatomy(column, 'surface');
       column.dataset.stage = stage.id;
       header.className = 'majom-actions-upstream-column__header';
       heading.textContent = stage.label;
+      applyAnatomy(heading, 'title');
       count.className = 'majom-actions-upstream-column__count';
       count.textContent = String(items.length);
       count.setAttribute('aria-label', `${items.length} actions`);

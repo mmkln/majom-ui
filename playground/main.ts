@@ -165,7 +165,65 @@ for (const [label, color] of swatchData) {
   swatches.append(swatch);
 }
 
-foundations.append(swatches);
+const foundationArchitecture = createDemo('System architecture');
+const architectureStack = createElement('div', 'architecture-stack');
+for (const [index, title, description] of [
+  ['01', 'Scales', 'Type, space, geometry, motion'],
+  ['02', 'Semantics', 'Canvas, layers, ink, status'],
+  ['03', 'Anatomy', 'Control, surface, label, title, copy'],
+  ['04', 'Recipes', 'Button, Modal, Actions Card'],
+] as const) {
+  const layer = createElement('div', 'architecture-layer');
+  layer.append(
+    createElement('span', 'architecture-layer__index', index),
+    createElement('strong', 'architecture-layer__title', title),
+    createElement('small', 'architecture-layer__copy', description),
+  );
+  architectureStack.append(layer);
+}
+foundationArchitecture.append(architectureStack);
+
+const foundationSpecimens = createElement('div', 'foundation-specimens');
+const typeSpecimen = createDemo('Type roles');
+const typeStack = createElement('div', 'type-stack');
+typeStack.append(
+  createElement(
+    'span',
+    'type-specimen type-specimen--eyebrow',
+    'Eyebrow · Context',
+  ),
+  createElement(
+    'strong',
+    'type-specimen type-specimen--title',
+    'Title · Intent',
+  ),
+  createElement(
+    'span',
+    'type-specimen type-specimen--copy',
+    'Copy · Meaning and guidance across every Majom product.',
+  ),
+);
+typeSpecimen.append(typeStack);
+
+const geometrySpecimen = createDemo('Geometry');
+const geometryRow = createElement('div', 'geometry-row');
+for (const [label, radius] of [
+  ['XS · 6', 'var(--majom-radius-xs)'],
+  ['SM · 10', 'var(--majom-radius-sm)'],
+  ['MD · 14', 'var(--majom-radius-md)'],
+  ['LG · 18', 'var(--majom-radius-lg)'],
+] as const) {
+  const item = createElement('span', 'geometry-sample');
+  item.style.borderRadius = radius;
+  item.append(createElement('small', '', label));
+  geometryRow.append(item);
+}
+geometrySpecimen.append(geometryRow);
+foundationSpecimens.append(typeSpecimen, geometrySpecimen);
+
+const foundationContent = createElement('div', 'foundation-content');
+foundationContent.append(swatches, foundationArchitecture, foundationSpecimens);
+foundations.append(foundationContent);
 page.append(foundations);
 
 const actions = createSection(

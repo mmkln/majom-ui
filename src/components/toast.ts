@@ -1,5 +1,6 @@
 import { createIcon } from './icon.js';
 import { createIconButton } from './icon-button.js';
+import { applyAnatomy } from '../internal/anatomy.js';
 
 export type ToastTone = 'info' | 'success' | 'warning' | 'danger';
 
@@ -58,10 +59,12 @@ export function createToastRegion(): ToastRegionController {
       });
 
       toast.classList.add('majom-toast', `majom-toast--${tone}`);
+      applyAnatomy(toast, 'surface');
       toast.setAttribute('role', tone === 'danger' ? 'alert' : 'status');
       iconWrap.className = 'majom-toast__icon';
       copy.className = 'majom-toast__copy';
       heading.className = 'majom-toast__title';
+      applyAnatomy(heading, 'title');
       heading.textContent = title;
       iconWrap.append(createIcon(toastIcons[tone], 18));
       copy.append(heading);
@@ -69,6 +72,7 @@ export function createToastRegion(): ToastRegionController {
       if (message) {
         const messageElement = document.createElement('span');
         messageElement.className = 'majom-toast__message';
+        applyAnatomy(messageElement, 'copy');
         messageElement.textContent = message;
         copy.append(messageElement);
       }

@@ -1,4 +1,5 @@
-import { createActionsIcon, type ActionsIconName } from './icon.js';
+import { createIcon, type IconName } from '../components/icon.js';
+import { applyAnatomy } from '../internal/anatomy.js';
 
 export type ActionsCardType =
   | 'action'
@@ -18,15 +19,12 @@ export interface ActionsCardOptions {
   onOpen?: () => void;
 }
 
-const cardConfig: Record<
-  ActionsCardType,
-  { label: string; icon: ActionsIconName }
-> = {
+const cardConfig: Record<ActionsCardType, { label: string; icon: IconName }> = {
   action: { label: 'Action', icon: 'action' },
   vector: { label: 'Vector', icon: 'vector' },
   thought: { label: 'Thought', icon: 'thought' },
   goal: { label: 'Goal', icon: 'target' },
-  task: { label: 'Task', icon: 'check' },
+  task: { label: 'Task', icon: 'task' },
   achievement: { label: 'Achievement', icon: 'achievement' },
   requirement: { label: 'Requirement', icon: 'requirement' },
   gap: { label: 'Gap', icon: 'gap' },
@@ -55,6 +53,7 @@ function createTitle(
     ? document.createElement('blockquote')
     : document.createElement('p');
   element.className = className;
+  applyAnatomy(element, 'title');
   if (loading) element.append(createSkeleton());
   else element.textContent = quoted ? `“${title}”` : title;
   return element;
@@ -65,6 +64,7 @@ export function createActionsCard(options: ActionsCardOptions): HTMLElement {
   const config = cardConfig[type];
   const article = document.createElement('article');
   article.classList.add('majom-actions-card', `majom-actions-card--${type}`);
+  applyAnatomy(article, 'surface');
   article.dataset.cardType = type;
   article.toggleAttribute('data-loading', loading);
   article.setAttribute('aria-busy', String(loading));
@@ -83,8 +83,9 @@ export function createActionsCard(options: ActionsCardOptions): HTMLElement {
     header.className = 'majom-actions-card__editorial-header';
     icon.className = 'majom-actions-card__editorial-icon';
     label.className = 'majom-actions-card__editorial-label';
+    applyAnatomy(label, 'eyebrow');
     label.textContent = config.label;
-    icon.append(createActionsIcon(config.icon));
+    icon.append(createIcon(config.icon));
     header.append(icon, label);
     article.append(
       header,
@@ -100,8 +101,9 @@ export function createActionsCard(options: ActionsCardOptions): HTMLElement {
     icon.className = 'majom-actions-card__requirement-icon';
     content.className = 'majom-actions-card__requirement-content';
     label.className = 'majom-actions-card__requirement-label';
+    applyAnatomy(label, 'eyebrow');
     label.textContent = config.label;
-    icon.append(createActionsIcon(config.icon));
+    icon.append(createIcon(config.icon));
     content.append(
       label,
       createTitle(title, 'majom-actions-card__requirement-title', loading),
@@ -117,6 +119,7 @@ export function createActionsCard(options: ActionsCardOptions): HTMLElement {
     header.className = 'majom-actions-card__gap-header';
     icon.className = 'majom-actions-card__gap-icon';
     label.className = 'majom-actions-card__gap-label';
+    applyAnatomy(label, 'eyebrow');
     label.textContent = config.label;
     header.append(icon, label);
     article.append(
@@ -134,10 +137,11 @@ export function createActionsCard(options: ActionsCardOptions): HTMLElement {
       createTitle(title, 'majom-actions-card__action-title', loading),
     );
     openButton.className = 'majom-actions-card__open';
+    applyAnatomy(openButton, 'control', 'iconControl');
     openButton.type = 'button';
     openButton.disabled = !canOpen || loading;
     openButton.setAttribute('aria-label', 'Open action');
-    openButton.append(createActionsIcon('chevron-right'));
+    openButton.append(createIcon('chevron-right'));
     if (onOpen) openButton.addEventListener('click', onOpen);
     article.append(content, openButton);
     return article;
@@ -147,7 +151,7 @@ export function createActionsCard(options: ActionsCardOptions): HTMLElement {
   const body = document.createElement('div');
   icon.className = 'majom-actions-card__icon';
   body.className = 'majom-actions-card__body';
-  icon.append(createActionsIcon(config.icon));
+  icon.append(createIcon(config.icon));
   body.append(createTitle(title, 'majom-actions-card__regular-title', loading));
   article.append(icon, body);
   return article;

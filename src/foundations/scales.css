@@ -1,0 +1,64 @@
+:root {
+  /* Typography scale */
+  --majom-font-sans:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', sans-serif;
+  --majom-font-editorial:
+    'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  --majom-font-size-2xs: 10px;
+  --majom-font-size-xs: 11px;
+  --majom-font-size-sm: 12px;
+  --majom-font-size-md: 14px;
+  --majom-font-size-lg: 16px;
+  --majom-font-size-xl: 20px;
+  --majom-font-size-2xl: 24px;
+  --majom-font-size-3xl: 32px;
+  --majom-font-weight-medium: 560;
+  --majom-font-weight-semibold: 680;
+  --majom-font-weight-bold: 740;
+  --majom-font-weight-heavy: 800;
+  --majom-line-height-tight: 1.12;
+  --majom-line-height-title: 1.25;
+  --majom-line-height-body: 1.5;
+
+  /* 4px spatial rhythm */
+  --majom-space-1: 4px;
+  --majom-space-2: 8px;
+  --majom-space-3: 12px;
+  --majom-space-4: 16px;
+  --majom-space-5: 20px;
+  --majom-space-6: 24px;
+  --majom-space-7: 28px;
+  --majom-space-8: 32px;
+  --majom-space-10: 40px;
+  --majom-space-12: 48px;
+
+  /* Component geometry */
+  --majom-control-height-sm: 32px;
+  --majom-control-height-md: 40px;
+  --majom-control-height-lg: 48px;
+  --majom-icon-size-sm: 16px;
+  --majom-icon-size-md: 20px;
+  --majom-icon-size-lg: 24px;
+  --majom-radius-xs: 6px;
+  --majom-radius-sm: 10px;
+  --majom-radius-md: 14px;
+  --majom-radius-lg: 18px;
+  --majom-radius-xl: 24px;
+  --majom-radius-round: 999px;
+  --majom-border-hairline: 1px;
+  --majom-border-emphasis: 1.5px;
+  --majom-border-strong: 2px;
+
+  /* Interaction rhythm */
+  --majom-duration-fast: 120ms;
+  --majom-duration-base: 160ms;
+  --majom-duration-slow: 240ms;
+  --majom-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --majom-ease-emphasized: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Stable aliases retained for consumers */
+  --majom-font-family: var(--majom-font-sans);
+  --majom-radius-control: var(--majom-radius-sm);
+  --majom-radius-panel: var(--majom-radius-md);
+}

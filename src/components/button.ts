@@ -1,3 +1,5 @@
+import { applyAnatomy } from '../internal/anatomy.js';
+
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
 export type ButtonSize = 'small' | 'medium' | 'large';
 
@@ -33,6 +35,7 @@ export function createButton(options: ButtonOptions): HTMLButtonElement {
     `majom-button--${variant}`,
     `majom-button--${size}`,
   );
+  applyAnatomy(button, 'control');
 
   if (ariaLabel) button.setAttribute('aria-label', ariaLabel);
   if (className)

@@ -1,3 +1,5 @@
+import { applyAnatomy } from '../internal/anatomy.js';
+
 let checkboxId = 0;
 
 export interface CheckboxOptions {
@@ -45,6 +47,7 @@ export function createCheckbox(options: CheckboxOptions): CheckboxController {
   control.className = 'majom-checkbox__control';
   copy.className = 'majom-checkbox__copy';
   labelText.className = 'majom-checkbox__label';
+  applyAnatomy(labelText, 'label');
   labelText.textContent = label;
 
   if (name) input.name = name;
@@ -54,6 +57,7 @@ export function createCheckbox(options: CheckboxOptions): CheckboxController {
     const descriptionElement = document.createElement('span');
     descriptionElement.id = descriptionId;
     descriptionElement.className = 'majom-checkbox__description';
+    applyAnatomy(descriptionElement, 'copy');
     descriptionElement.textContent = description;
     input.setAttribute('aria-describedby', descriptionId);
     copy.append(descriptionElement);
