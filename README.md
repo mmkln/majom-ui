@@ -15,8 +15,10 @@ Run the interactive catalog to review every component, state, and theme:
 npm run dev
 ```
 
-The initial catalog includes buttons, icon buttons, badges, text fields,
-checkboxes, selects, surfaces, modals, and toast notifications.
+The catalog includes buttons, icon buttons, badges, text fields, checkboxes,
+selects, surfaces, modals, toast notifications, and the Majom Actions product
+kit: eight canvas card styles, decomposition cards, connection controls,
+connection status, guest preview, and upstream board.
 
 ## Development
 
@@ -54,6 +56,22 @@ const saveButton = createButton({
 document.body.append(saveButton);
 ```
 
+Product-specific components live in explicit namespaces. For example:
+
+```js
+import '@majom/ui/styles.css';
+import { createActionsCard, createActionsUpstreamBoard } from '@majom/ui';
+
+const action = createActionsCard({
+  type: 'action',
+  title: 'Prepare the release',
+  canOpen: true,
+  onOpen: () => openAction(),
+});
+
+document.body.append(action);
+```
+
 Use a packed tarball for cross-repository testing without committing a
 machine-specific `file:` dependency:
 
@@ -70,6 +88,7 @@ the package registry and release workflow are configured.
 
 ## Ownership boundary
 
-Majom UI owns reusable design tokens, theme behavior, icons, controls, and
-overlay primitives. Product domain behavior, API access, canvas geometry,
-graphs, cards, and application state remain in their respective applications.
+Majom UI owns reusable design tokens, theme behavior, icons, controls, overlay
+primitives, and presentational product kits under explicit namespaces such as
+`actions`. API access, persistence, canvas geometry, graph behavior, and
+application state remain in their respective applications.

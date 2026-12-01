@@ -1,4 +1,11 @@
 import {
+  ActionsConnectionState,
+  createActionsCard,
+  createActionsConnectionButton,
+  createActionsConnectionStatus,
+  createActionsDecompositionCard,
+  createActionsGuestPreview,
+  createActionsUpstreamBoard,
   createBadge,
   createButton,
   createCheckbox,
@@ -12,7 +19,13 @@ import {
   nextThemeMode,
   resolveTheme,
 } from '../src/index.js';
-import type { ThemeMode, ToastTone } from '../src/index.js';
+import type {
+  ActionsCardType,
+  ActionsUpstreamItem,
+  ActionsUpstreamMove,
+  ThemeMode,
+  ToastTone,
+} from '../src/index.js';
 import './playground.css';
 
 const app = document.querySelector<HTMLElement>('#app');
@@ -99,7 +112,7 @@ const heroMeta = createElement('div', 'catalog-hero__meta');
 heroMeta.append(
   createBadge({ label: 'v0.1.0', tone: 'accent' }),
   createBadge({ label: 'Browser native', tone: 'success' }),
-  createBadge({ label: '9 components' }),
+  createBadge({ label: '15 components' }),
 );
 heroCopy.append(
   heroMeta,
@@ -290,12 +303,137 @@ surfaceGrid.append(
     tone: 'accent',
   }),
 );
-feedback.append(badgeDemo, surfaceGrid);
+const feedbackContent = createElement('div', 'feedback-content');
+feedbackContent.append(badgeDemo, surfaceGrid);
+feedback.append(feedbackContent);
 page.append(feedback);
+
+const actionsKit = createSection(
+  'actions-kit',
+  '05 · Product kit',
+  'Majom Actions',
+  'The visual language from Actions is available as isolated, browser-native components without carrying application state or canvas logic into the library.',
+);
+
+const actionsCardGrid = createElement('div', 'actions-card-grid');
+const actionsCardData: ReadonlyArray<readonly [ActionsCardType, string]> = [
+  ['thought', 'What if planning felt lighter?'],
+  ['action', 'Outline the next release'],
+  ['achievement', 'Ship the shared UI system'],
+  ['task', 'Review component states'],
+  ['requirement', 'All controls support keyboard navigation'],
+  ['gap', 'Missing loading state'],
+  ['vector', 'Build a consistent product language'],
+  ['goal', 'Launch Majom UI'],
+];
+
+for (const [type, title] of actionsCardData) {
+  actionsCardGrid.append(
+    createActionsCard({
+      type,
+      title,
+      ...(type === 'action'
+        ? {
+            canOpen: true,
+            onOpen: () => {
+              toastRegion.show({
+                title: 'Action opened',
+                message: title,
+                tone: 'info',
+              });
+            },
+          }
+        : {}),
+    }),
+  );
+}
+
+const actionsInteractionGrid = createElement('div', 'actions-interaction-grid');
+const decompositionDemo = createDemo('Decomposition');
+const decompositionStack = createElement('div', 'actions-decomposition-stack');
+decompositionStack.append(
+  createActionsDecompositionCard({
+    title: 'Prepare the release',
+    role: 'root',
+    onOpen: () => {
+      toastRegion.show({ title: 'Root action opened', tone: 'info' });
+    },
+  }),
+  createActionsDecompositionCard({
+    title: 'Verify the component catalog',
+    role: 'step',
+    onOpen: () => {
+      toastRegion.show({ title: 'Step opened', tone: 'info' });
+    },
+  }),
+);
+decompositionDemo.append(decompositionStack);
+
+const connectionDemo = createDemo('Connections');
+const connectionRow = createRow();
+for (const [state, title, count] of [
+  [ActionsConnectionState.IDLE, 'Manage connections', 2],
+  [ActionsConnectionState.SOURCE, 'Connection source', 2],
+  [ActionsConnectionState.AVAILABLE, 'Add connection', null],
+  [ActionsConnectionState.SELECTED, 'Connection selected', null],
+] as const) {
+  connectionRow.append(
+    createActionsConnectionButton({
+      state,
+      title,
+      count,
+      onClick: () => {
+        toastRegion.show({ title, tone: 'info' });
+      },
+    }).element,
+  );
+}
+
+const connectionStatus = createActionsConnectionStatus({
+  visible: true,
+  onRetry: () => {
+    connectionStatus.setMessage('Connection restored.');
+  },
+});
+connectionDemo.append(connectionRow, connectionStatus.element);
+
+const guestDemo = createDemo('Guest preview');
+guestDemo.classList.add('actions-guest-demo');
+guestDemo.append(createActionsGuestPreview());
+actionsInteractionGrid.append(decompositionDemo, connectionDemo, guestDemo);
+
+const upstreamDemo = createDemo('Upstream board · drag cards or use arrows');
+let upstreamItems: ActionsUpstreamItem[] = [
+  { id: 'a1', title: 'Capture the release idea', stage: 'inbox', rank: 0 },
+  { id: 'a2', title: 'Research component states', stage: 'explore', rank: 0 },
+  { id: 'a3', title: 'Shape the public API', stage: 'shape', rank: 0 },
+  { id: 'a4', title: 'Publish the first catalog', stage: 'ready', rank: 0 },
+  { id: 'a5', title: 'Document product namespaces', stage: 'inbox', rank: 1 },
+];
+const handleUpstreamMove = ({
+  actionId,
+  stage,
+  position,
+}: ActionsUpstreamMove): void => {
+  upstreamItems = upstreamItems.map((item) =>
+    item.id === actionId ? { ...item, stage, rank: position } : item,
+  );
+  upstreamBoard.render({ items: upstreamItems });
+};
+const upstreamBoard = createActionsUpstreamBoard({
+  items: upstreamItems,
+  onMove: handleUpstreamMove,
+});
+upstreamDemo.append(upstreamBoard.element);
+
+const actionsKitContent = createElement('div', 'actions-kit-content');
+actionsKitContent.append(actionsCardGrid, actionsInteractionGrid, upstreamDemo);
+actionsKit.append(actionsKitContent);
+page.append(actionsKit);
 
 const overlays = createSection(
   'overlays',
-  '05 · Overlays',
+  '06 · Overlays',
   'Modal & toast',
   'Interactive feedback retains focus, exposes semantic roles, and provides explicit dismissal.',
 );
@@ -367,7 +505,7 @@ page.append(overlays);
 const footer = createElement('footer', 'catalog-footer');
 footer.append(
   createElement('span', '', 'Majom UI · framework-agnostic by design'),
-  createBadge({ label: '9 components', tone: 'accent' }),
+  createBadge({ label: '15 components', tone: 'accent' }),
 );
 page.append(footer);
 

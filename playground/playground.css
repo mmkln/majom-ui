@@ -233,6 +233,54 @@ select {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
+.actions-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--majom-space-4);
+  align-items: start;
+}
+
+#actions-kit {
+  grid-template-columns: 1fr;
+  gap: var(--majom-space-10);
+}
+
+#actions-kit .catalog-section__description {
+  max-width: 680px;
+}
+
+.feedback-content,
+.actions-kit-content {
+  display: grid;
+  min-width: 0;
+  gap: var(--majom-space-4);
+}
+
+.actions-card-grid > * {
+  max-width: none;
+}
+
+.actions-interaction-grid {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--majom-space-4);
+}
+
+.actions-interaction-grid > :last-child {
+  grid-column: 1 / -1;
+}
+
+.actions-decomposition-stack {
+  display: grid;
+  gap: var(--majom-space-3);
+}
+
+.actions-guest-demo {
+  min-height: 290px;
+  place-items: center;
+}
+
 .modal-demo-copy {
   margin: 0;
 }
@@ -269,8 +317,13 @@ select {
   }
 
   .checkbox-grid,
-  .surface-grid {
+  .surface-grid,
+  .actions-interaction-grid {
     grid-template-columns: 1fr;
+  }
+
+  .actions-interaction-grid > :last-child {
+    grid-column: auto;
   }
 }
 
@@ -297,7 +350,8 @@ select {
   }
 
   .field-grid,
-  .swatch-grid {
+  .swatch-grid,
+  .actions-card-grid {
     grid-template-columns: 1fr;
   }
 
