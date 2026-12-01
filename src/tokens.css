@@ -1,0 +1,78 @@
+:root {
+  color-scheme: light;
+
+  --majom-color-background: #f7f6fb;
+  --majom-color-surface: #ffffff;
+  --majom-color-surface-muted: #f2f0f7;
+  --majom-color-surface-hover: #f8f6fc;
+  --majom-color-surface-accent: #eee9ff;
+  --majom-color-text-primary: #302b47;
+  --majom-color-text-secondary: #625c7d;
+  --majom-color-text-tertiary: #8b849d;
+  --majom-color-text-on-accent: #ffffff;
+  --majom-color-border: rgb(86 67 143 / 16%);
+  --majom-color-border-strong: rgb(86 67 143 / 28%);
+  --majom-color-accent: #7055c5;
+  --majom-color-accent-hover: #6348bd;
+  --majom-color-accent-soft: rgb(112 85 197 / 11%);
+  --majom-color-success: #3d7a55;
+  --majom-color-success-soft: #e8f4ec;
+  --majom-color-warning: #9c651f;
+  --majom-color-warning-soft: #fff3da;
+  --majom-color-danger: #b64655;
+  --majom-color-danger-hover: #a23849;
+  --majom-color-danger-soft: #fbeaec;
+  --majom-color-focus: rgb(126 95 215 / 28%);
+  --majom-color-backdrop: rgb(26 20 43 / 42%);
+
+  --majom-font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', sans-serif;
+
+  --majom-space-1: 4px;
+  --majom-space-2: 8px;
+  --majom-space-3: 12px;
+  --majom-space-4: 16px;
+  --majom-space-5: 20px;
+  --majom-space-6: 24px;
+  --majom-space-8: 32px;
+  --majom-space-10: 40px;
+
+  --majom-radius-control: 10px;
+  --majom-radius-panel: 16px;
+  --majom-radius-round: 999px;
+
+  --majom-shadow-control: 0 5px 16px rgb(61 43 111 / 7%);
+  --majom-shadow-panel: 0 18px 48px rgb(61 43 111 / 13%);
+  --majom-shadow-modal: 0 28px 80px rgb(45 31 83 / 24%);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --majom-color-background: #0e0d14;
+  --majom-color-surface: #211f2b;
+  --majom-color-surface-muted: #292733;
+  --majom-color-surface-hover: #302d3c;
+  --majom-color-surface-accent: #2e2847;
+  --majom-color-text-primary: #f3effc;
+  --majom-color-text-secondary: #c2bbd3;
+  --majom-color-text-tertiary: #928b9f;
+  --majom-color-border: rgb(224 216 255 / 12%);
+  --majom-color-border-strong: rgb(224 216 255 / 22%);
+  --majom-color-accent: #9d84ef;
+  --majom-color-accent-hover: #ae98f3;
+  --majom-color-accent-soft: rgb(157 132 239 / 14%);
+  --majom-color-success: #78ba8e;
+  --majom-color-success-soft: #1d3426;
+  --majom-color-warning: #e3b363;
+  --majom-color-warning-soft: #3d301d;
+  --majom-color-danger: #ef7c8c;
+  --majom-color-danger-hover: #f1909e;
+  --majom-color-danger-soft: #40232a;
+  --majom-color-focus: rgb(174 152 243 / 32%);
+  --majom-color-backdrop: rgb(0 0 0 / 62%);
+  --majom-shadow-control: 0 7px 20px rgb(0 0 0 / 24%);
+  --majom-shadow-panel: 0 22px 60px rgb(0 0 0 / 44%);
+  --majom-shadow-modal: 0 32px 90px rgb(0 0 0 / 58%);
+}

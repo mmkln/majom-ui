@@ -7,11 +7,21 @@ The source is TypeScript, while the published package provides browser-ready
 ES modules, generated type declarations, and compiled CSS. Consumers do not
 need React, Tailwind, or TypeScript.
 
+## Component catalog
+
+Run the interactive catalog to review every component, state, and theme:
+
+```powershell
+npm run dev
+```
+
+The initial catalog includes buttons, icon buttons, badges, text fields,
+checkboxes, selects, surfaces, modals, and toast notifications.
+
 ## Development
 
 ```powershell
 npm install
-npm run dev
 ```
 
 The playground is served by Vite. Before committing, run:
